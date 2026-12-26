@@ -1,0 +1,782 @@
+
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+:root {
+  color-scheme: light;
+  --bg: #f7f9f7;
+  --card: #ffffff;
+  --ink: #17251d;
+  --muted: #718078;
+  --line: #e4ebe5;
+  --border: #e4ebe5;
+  --accent: #16834a;
+  --accent-soft: #eaf6ee;
+  --shadow: 0 4px 18px rgba(25, 65, 40, 0.055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+input, select, textarea, button {
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #a7d9b8;
+  outline-offset: 2px;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 650;
+  box-shadow: 0 3px 8px rgba(22, 131, 74, 0.15);
+}
+
+button.primary:hover:not(:disabled) {
+  background: #116c3c;
+}
+
+main {
+  width: 100%;
+  max-width: 1280px;
+  margin: auto;
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: start;
+}
+
+main > * {
+  min-width: 0;
+}
+
+header {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 2px 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 20;
+  overflow: visible;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--accent);
+}
+
+header .muted {
+  margin: 0;
+}
+
+h1, h2, h3, p {
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0 0 8px;
+  letter-spacing: -0.25px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Bootstrap icons */
+
+.bi {
+  display: inline-block;
+  vertical-align: -0.12em;
+  line-height: 1;
+}
+
+/* Profile dropdown */
+
+.profile-menu {
+  position: relative;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.profile-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 650;
+  box-shadow: var(--shadow);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.profile-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-menu > summary:hover {
+  background: var(--accent-soft);
+  border-color: #b9ddc5;
+}
+
+.profile-menu[open] > summary {
+  border-color: #a7d9b8;
+  background: var(--accent-soft);
+}
+
+.profile-menu > summary .bi-person-circle {
+  color: var(--accent);
+  font-size: 19px;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(340px, calc(100vw - 28px));
+  max-height: min(75vh, 620px);
+  overflow-y: auto;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 14px 40px rgba(20, 50, 30, 0.14);
+  z-index: 50;
+}
+
+.profile-dropdown h2,
+.profile-dropdown h3 {
+  margin-top: 0;
+}
+
+.profile-dropdown form {
+  display: grid;
+  gap: 10px;
+}
+
+.profile-dropdown label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.profile-dropdown input,
+.profile-dropdown select,
+.profile-dropdown textarea {
+  width: 100%;
+}
+
+.profile-dropdown button {
+  width: 100%;
+}
+
+.profile-dropdown .profile-form {
+  margin-top: 12px;
+}
+
+/* Discovery */
+
+.discovery {
+  grid-column: 1 / -1;
+  padding: 22px;
+}
+
+.discovery-heading, .menu-heading, .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.discovery-heading h2 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.discovery-search {
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+.discovery-search input {
+  min-width: 0;
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 11px;
+}
+
+.discovery-search button {
+  white-space: nowrap;
+  padding: 12px 20px;
+}
+
+.clue-buttons {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 12px 0 20px;
+}
+
+.clue-buttons button {
+  border-radius: 24px;
+  font-size: 13px;
+  padding: 8px 15px;
+  background: #f8faf8;
+}
+
+.clue-buttons button:hover {
+  background: var(--accent-soft);
+  border-color: #a7d9b8;
+}
+
+/* Restaurant cards */
+
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+  align-items: stretch;
+}
+
+.restaurant-card {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 13px;
+  background: var(--card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 25px rgba(25, 65, 40, 0.09);
+}
+
+.restaurant-card h3 {
+  margin: 11px 0 3px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.restaurant-art {
+  height: 115px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #eaf6ee, #f5f8ed);
+  font-size: 48px;
+}
+
+.restaurant-rating {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.dish-highlight {
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+.restaurant-card button {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* Menu */
+
+.menu-view {
+  margin-top: 20px;
+}
+
+.menu-heading {
+  margin: 18px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.restaurant-description {
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+
+.restaurant-description h3 {
+  margin: 0 0 8px;
+}
+
+.restaurant-description p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.dish-grid {
+  display: grid;
+  gap: 11px;
+  margin-top: 15px;
+}
+
+.dish-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  background: #fbfdfb;
+}
+
+.dish-card b {
+  font-size: 15px;
+}
+
+.dish-card p {
+  margin: 5px 0;
+}
+
+.dish-card button {
+  white-space: nowrap;
+}
+
+.blocked-dishes {
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+}
+
+.blocked-dishes summary, details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Genie chat */
+
+.genie-section {
+  min-width: 0;
+}
+
+.section-heading {
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  margin-bottom: 3px;
+}
+
+.section-heading > span {
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.log {
+  height: 52vh;
+  min-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: #f8faf8;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  margin-bottom: 12px;
+}
+
+.msg {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  max-width: 90%;
+  background: var(--card);
+}
+
+.me {
+  align-self: flex-end;
+  border-color: #c7e8d1;
+  background: #edf8f0;
+}
+
+.trace {
+  font: 12px ui-monospace, monospace;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  margin-bottom: 5px;
+}
+
+.genie-input {
+  margin-bottom: 10px;
+}
+
+.genie-input input {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+}
+
+.genie-input button {
+  white-space: nowrap;
+}
+
+/* Checkout and simulated payment */
+
+.checkout-panel {
+  margin: 16px 0;
+  padding: 17px;
+  border: 1px solid #cfe5d5;
+  border-radius: 14px;
+  background: #fbfefb;
+  box-shadow: 0 3px 12px rgba(25, 65, 40, 0.035);
+}
+
+.checkout-panel h3 {
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+
+.checkout-panel > p {
+  margin: 5px 0 12px;
+}
+
+.payment-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.payment-option:hover {
+  border-color: #a7d9b8;
+  background: var(--accent-soft);
+}
+
+.payment-option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.payment-option input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.payment-option span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.payment-option strong {
+  font-size: 14px;
+}
+
+.payment-option small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 12px;
+  margin: 12px 0;
+  border: 1px solid #e8dfb8;
+  border-radius: 10px;
+  background: #fffdf3;
+  color: #74632c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.checkout-panel button.primary {
+  width: 100%;
+  padding: 12px;
+}
+
+/* Cart and orders */
+
+aside {
+  min-width: 0;
+  position: sticky;
+  top: 12px;
+}
+
+.side-section {
+  padding: 16px;
+}
+
+.side-section h2 {
+  margin-bottom: 12px;
+}
+
+.cart-item {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 7px;
+}
+
+.cart-item button {
+  padding: 5px 10px;
+}
+
+.order-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.order-item:last-child, .cart-item:last-child {
+  border-bottom: none;
+}
+
+.order-item p {
+  margin: 4px 0;
+}
+
+.order-item button {
+  margin-left: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.profile-form {
+  margin: 16px 0 0;
+}
+
+.auth {
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+  margin: 32px auto;
+}
+
+.auth h1 {
+  color: var(--accent);
+}
+
+.auth input, .auth select {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  aside {
+    position: static;
+  }
+
+  .discovery {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  header {
+    align-items: center;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  section, .discovery {
+    padding: 13px;
+  }
+
+  .profile-dropdown {
+    right: 0;
+    width: min(320px, calc(100vw - 20px));
+  }
+
+  .restaurant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .restaurant-card {
+    padding: 9px;
+  }
+
+  .restaurant-art {
+    height: 90px;
+    font-size: 38px;
+  }
+
+  .restaurant-card h3 {
+    font-size: 14px;
+  }
+
+  .dish-card {
+    align-items: flex-start;
+    padding: 11px;
+  }
+
+  .discovery-search {
+    flex-wrap: wrap;
+  }
+
+  .discovery-search input {
+    width: 100%;
+  }
+
+  .discovery-search button {
+    width: 100%;
+  }
+
+  .log {
+    height: 48vh;
+    min-height: 260px;
+  }
+
+  .genie-input {
+    flex-wrap: wrap;
+  }
+
+  .genie-input input {
+    flex-basis: 100%;
+  }
+
+  .payment-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .restaurant-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clue-buttons button {
+    font-size: 12px;
+  }
+
+  .profile-menu > summary {
+    padding: 8px 10px;
+  }
+}
