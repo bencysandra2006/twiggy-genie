@@ -2,12 +2,18 @@
 
 ```mermaid
 flowchart LR
-  UI[Web chat and cart] -->|cookie| API[Next.js routes]
-  Ext[Inspector / Cursor / Claude] -->|bearer| MCP[/mcp Streamable HTTP/]
-  API --> Agent[Genie agent] -->|in-memory MCP transport| Tools[MCP tools]
-  Agent --> Gemini
-  MCP --> Tools --> Svc[lib/commerce.ts]
-  API --> Svc --> DB[(Neon Postgres)]
+    UI["Web chat and cart"] -->|"Session cookie"| API["Next.js API routes"]
+
+    EXT["External MCP clients"] -->|"Bearer token"| MCP["MCP Streamable HTTP endpoint"]
+
+    API --> AGENT["Genie AI agent"]
+    AGENT -->|"In-memory MCP transport"| TOOLS["MCP tools"]
+    AGENT --> GEMINI["Gemini API"]
+
+    MCP --> TOOLS
+    TOOLS --> COMMERCE["Commerce service"]
+    API --> COMMERCE
+    COMMERCE --> DB[("Neon PostgreSQL")]
 ```
 
 `lib/domain.ts` holds pure rules, `lib/commerce.ts` is the only data path, and `lib/mcp.ts`, the REST routes and `lib/agent.ts` are thin layers over it. Genie uses the real MCP tools through the SDK's in-memory transport, avoiding an HTTP call from a serverless function to itself.
