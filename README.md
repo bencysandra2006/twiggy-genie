@@ -4,11 +4,16 @@
 
 Twiggy Genie combines a commerce API, an MCP (Model Context Protocol) server, and a conversational AI ordering agent. All three use the same backend commerce functions, ensuring consistent business rules and user-specific data.
 
+**Live Application:** https://twiggy-genie-gules-ten.vercel.app  
+**MCP Connection Guide:** https://twiggy-genie-gules-ten.vercel.app/mcp-info  
+**MCP Endpoint:** `https://twiggy-genie-gules-ten.vercel.app/mcp`
+
 **Tech Stack:** Next.js 16 · TypeScript · Neon PostgreSQL · Drizzle ORM · Gemini · Official MCP SDK
 
 ## Features
 
 ### 1. Genie AI Ordering Assistant
+
 - Natural-language food discovery and ordering.
 - Multi-turn conversations with persistent user restrictions.
 - Streaming responses and visible tool-call traces.
@@ -16,11 +21,13 @@ Twiggy Genie combines a commerce API, an MCP (Model Context Protocol) server, an
 - Cart previews and explicit confirmation before placing orders.
 
 ### 2. Commerce API
+
 - Restaurant discovery with cuisine, price, rating, dietary and ETA filters.
 - Restaurant menus and dish availability.
 - User-specific shopping carts.
 - Order preview, placement, tracking and cancellation.
 - Simulated order lifecycle:
+
   `PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED`
 
 ### 3. MCP Server
@@ -43,6 +50,7 @@ It exposes exactly eight tools:
 MCP requests require a valid bearer token.
 
 ### 4. Simulated Payments
+
 - Cash on Delivery (COD): payment remains pending until delivery.
 - UPI: simulated payment success without a real transaction.
 - Cancellation of a simulated paid order records a refund-pending status.
@@ -50,6 +58,7 @@ MCP requests require a valid bearer token.
 **Demo only — no real money is transferred.**
 
 ### 5. User Profiles and Safety
+
 - Signup, login and profile management.
 - Dietary preferences and allergen restrictions.
 - User-specific carts and orders.
@@ -154,19 +163,29 @@ Keep all credentials in environment variables. Never commit `.env.local` or prod
 
 ## MCP Client Connection
 
+**Live MCP endpoint:**
+
+`https://twiggy-genie-gules-ten.vercel.app/mcp`
+
+The `/mcp` route is a Streamable HTTP endpoint, not a normal webpage. Use an MCP-compatible client to connect to it.
+
+For a visual connection guide and test-token generation, visit:
+
+https://twiggy-genie-gules-ten.vercel.app/mcp-info
+
 ### Obtain a bearer token
 
 Use the evaluation token endpoint:
 
 ```bash
-curl -X POST https://YOUR-APP.vercel.app/api/eval/token \
+curl -X POST https://twiggy-genie-gules-ten.vercel.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
 The endpoint creates a fresh user profile and returns a bearer token.
 
-Use the returned token when connecting an MCP client.
+Use the returned token when connecting an MCP client. Keep the token private.
 
 ### MCP Inspector
 
@@ -178,9 +197,11 @@ npx @modelcontextprotocol/inspector
 
 Configure:
 
-- Transport: Streamable HTTP
-- URL: `https://YOUR-APP.vercel.app/mcp`
-- Header: `Authorization: Bearer YOUR_TOKEN`
+- **Transport:** Streamable HTTP
+- **URL:** `https://twiggy-genie-gules-ten.vercel.app/mcp`
+- **Header:** `Authorization: Bearer YOUR_TOKEN`
+
+Connect to view and test the eight available tools.
 
 ### Cursor
 
@@ -190,7 +211,7 @@ Example `.cursor/mcp.json`:
 {
   "mcpServers": {
     "twiggy": {
-      "url": "https://YOUR-APP.vercel.app/mcp",
+      "url": "https://twiggy-genie-gules-ten.vercel.app/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_TOKEN"
       }
@@ -199,11 +220,11 @@ Example `.cursor/mcp.json`:
 }
 ```
 
-Use your own token and deployment URL.
+Replace `YOUR_TOKEN` with your generated token.
 
 ## REST API
 
-The application exposes these authenticated endpoints:
+The application exposes these endpoints:
 
 | Endpoint | Purpose |
 |---|---|
@@ -237,6 +258,8 @@ npm run build
 
 Test the running application over real HTTP using the official MCP client.
 
+Start the application:
+
 ```bash
 npm run dev
 ```
@@ -250,10 +273,10 @@ npm run smoke
 To test a deployed application:
 
 ```bash
-npm run smoke -- https://YOUR-APP.vercel.app
+npm run smoke -- https://twiggy-genie-gules-ten.vercel.app
 ```
 
-The smoke test verifies authentication, all eight MCP tools, restaurant discovery, menu retrieval, cart operations, order confirmation, placement, tracking and cancellation.
+The smoke test is designed to verify authentication, all eight MCP tools, restaurant discovery, menu retrieval, cart operations, order confirmation, placement, tracking and cancellation. Successful order-flow testing requires an eligible restaurant to be open.
 
 ### Agent evaluation
 
@@ -304,6 +327,7 @@ twiggy-genie/
 - Order status progression is simulated by the backend.
 - Allergen filtering depends on the supplied dataset and does not guarantee protection against cross-contact.
 - External MCP clients must implement their own human approval flow before calling order-placement tools.
+- The `/mcp-info` page provides human-readable MCP connection instructions; `/mcp` is the actual MCP server endpoint.
 
 ## License
 
